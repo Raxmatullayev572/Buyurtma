@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAWEB Landing</title>
+
+<!-- CSS kodlari ichida -->
+<style>
+/* Umumiy */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111;
+  color: white;
+  padding: 20px 15px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.navbar .menu { display: flex; gap: 20px; list-style: none; }
+.navbar .menu a { color: white; text-decoration: none; transition: 0.3s; }
+.navbar .menu a:hover { color: red; }
+.menu-toggle { display: none; font-size: 28px; cursor: pointer; }
+
+/* Hero */
+.hero {
+  height: 100vh;
+  background: url("hero.jpg") no-repeat center/cover; /* O‘z rasmni qo‘yish */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+.hero-content h1 { font-size: 40px; margin-bottom: 15px; animation: fadeInDown 1s ease; }
+.hero-content p { font-size: 18px; margin-bottom: 20px; animation: fadeIn 2s ease; }
+.btn { display: inline-block; background: red; color: white; padding: 12px 25px; border-radius: 5px; text-decoration: none; transition: 0.3s; }
+.btn:hover { background: #ff4d4d; }
+
+/* Services */
+.services { padding: 60px 15px; text-align: center; }
+.services h2 { margin-bottom: 30px; }
+.service-box { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.card { background: #f4f4f4; padding: 20px; border-radius: 10px; width: 250px; transition: transform 0.3s, background 0.3s; }
+.card:hover { transform: translateY(-10px); background: #111; color: white; }
+
+/* About */
+.about { padding: 60px 15px; text-align: center; background: #eee; }
+
+/* Contact */
+.contact { padding: 60px 15px; text-align: center; }
+.contact form { display: flex; flex-direction: column; gap: 12px; max-width: 400px; margin: auto; }
+.contact input, .contact textarea { padding: 10px; border-radius: 5px; border: 1px solid #ccc; }
+.contact button { padding: 12px; border: none; border-radius: 5px; background: red; color: white; cursor: pointer; }
+.contact button:hover { background: #ff4d4d; }
+
+/* Footer */
+footer { background: #111; color: white; text-align: center; padding: 15px; }
+
+/* Animations */
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .service-box { flex-direction: column; align-items: center; }
+  .navbar .menu { display: none; flex-direction: column; gap: 15px; background: #111; position: absolute; top: 60px; right: 0; width: 200px; padding: 15px; border-radius: 5px; }
+  .menu-toggle { display: block; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+<nav class="navbar">
+<h2 class="logo">HAWEB</h2>
+<ul class="menu">
+<li><a href="#hero">Home</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<div class="menu-toggle" id="menu-toggle">&#9776;</div>
+</nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+<div class="hero-content">
+<h1>Zamonaviy Web Solutions</h1>
+<p>Biz sizga professional, tezkor va interaktiv websaytlar yaratamiz</p>
+<a href="#contact" class="btn">Buyurtma berish</a>
+</div>
+</section>
+
+<!-- Services Section -->
+<section class="services" id="services">
+<h2>Xizmatlarimiz</h2>
+<div class="service-box">
+<div class="card"><h3>Web Design</h3><p>Zamonaviy va chiroyli dizaynlar</p></div>
+<div class="card"><h3>Development</h3><p>Tez va sifatli saytlar</p></div>
+<div class="card"><h3>SEO & Marketing</h3><p>Google topiga chiqish</p></div>
+</div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+<h2>Biz haqimizda</h2>
+<p>Biz professional jamoamiz va sizga eng yaxshi web xizmatni taklif qilamiz. Har bir loyiha biz uchun ahamiyatli.</p>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+<h2>Biz bilan bog‘laning</h2>
+<form id="contact-form">
+<input type="text" placeholder="Ismingiz" required>
+<input type="tel" placeholder="Telefon raqamingiz" required>
+<textarea placeholder="Xabaringiz" required></textarea>
+<button type="submit">Yuborish</button>
+</form>
+<p id="form-message"></p>
+</section>
+
+<!-- Footer -->
+<footer>
+<p>© 2026 HAWEB Solutions. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<!-- JS kodlari ichida -->
+<script>
+// Mobile menu toggle
+const toggle = document.getElementById("menu-toggle");
+const menu = document.querySelector(".menu");
+toggle.addEventListener("click", () => { menu.classList.toggle("active"); });
+
+// Contact form
+const form = document.getElementById("contact-form");
+const message = document.getElementById("form-message");
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = {
+        name: form[0].value,
+        phone: form[1].value,
+        text: form[2].value
+    };
+
+    // Telegram backend URL – agar Render yoki Railway bo‘lsa
+    const backendURL = "https://YOUR_BACKEND_URL/send-to-telegram"; // o‘zingizni URL bilan almashtiring
+
+    try {
+        const res = await fetch(backendURL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if(result.status==="ok"){
+            message.textContent="Xabaringiz yuborildi! Tez orada siz bilan bog‘lanamiz.";
+            form.reset();
+        } else {
+            message.textContent="Xatolik yuz berdi, keyinroq urinib ko‘ring.";
+        }
+    } catch(err){
+        message.textContent="Server bilan bog‘lanishda xatolik yuz berdi.";
+    }
+});
+</script>
+
+</body>
+  </html>
